@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>My Event Registrations</h1>
+{% if registrations %}
+<div class="row">
+    {% for registration in registrations %}
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ registration.event.title }}</h5>
+                <p class="card-text">
+                    <strong>Date:</strong> {{ registration.event.date }}<br>
+                    <strong>Location:</strong> {{ registration.event.location }}<br>
+                    <strong>Registered on:</strong> {{ registration.registered_at }}
+                </p>
+                <a href="{% url 'event_detail' registration.event.pk %}" class="btn btn-primary">View Event</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>You haven't registered for any events yet.</p>
+<a href="{% url 'event_list' %}" class="btn btn-primary">Browse Events</a>
+{% endif %}
+{% endblock %}
